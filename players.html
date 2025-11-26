@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Kallon Agency - Professional Player Representation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #fff;
+            padding: 5px;
+        }
+
+        .logo span {
+            color: #00d4ff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1200') center/cover;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: #00d4ff;
+            color: #1a1a2e;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #00b8e6;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,212,255,0.3);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a2e;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+            background: #fff;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a2e;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 4rem 2rem;
+            color: #fff;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #00d4ff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=100" alt="FC Kallon Logo" class="logo-img">
+                <span>FC KALLON</span> Agency
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="players.html">Players</a></li>
+                <li><a href="matches.html">Matches</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Players Section -->
+    <section id="players" style="background: #fff; padding: 3rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <!-- Hero Image -->
+            <div style="margin-bottom: 3rem;">
+                <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1200" alt="FC Kallon Team" style="width: 100%; height: 400px; object-fit: cover; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            </div>
+
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: #1a1a2e;">PLAYERS</h2>
+
+            <!-- Players Grid (3 boxes) -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+                <div style="background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;">
+                    <img src="images/player1.jpeg">
+                </div>
+
+                <div style="background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;">
+                    <img src="images/player2.jpeg">
+                </div>
+
+                <div style="background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;">
+                    <img src="images/player3.jpeg">
+                </div>
+            </div>
+
+            <!-- Transfers Section -->
+            <div style="margin-bottom: 4rem; padding: 3rem; background: #f8f9fa; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem; color: #1a1a2e;">Transfers</h2>
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <p style="color: #555; font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        At FC Kallon, we specialize in facilitating smooth and successful player transfers across domestic and international leagues. Our extensive network of club contacts and scouts ensures that our players are matched with opportunities that align with their career goals and playing style.
+                    </p>
+                    <p style="color: #555; font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        We handle all aspects of the transfer process, from initial club negotiations to medical arrangements, contract finalization, and relocation support. Our team works around the clock during transfer windows to secure the best deals for our players.
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                        <div style="text-align: center; padding: 1.5rem;">
+                            <div style="font-size: 2.5rem; color: #00d4ff; margin-bottom: 0.5rem;">50+</div>
+                            <p style="color: #666; font-size: 1rem;">Successful Transfers</p>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem;">
+                            <div style="font-size: 2.5rem; color: #00d4ff; margin-bottom: 0.5rem;">15+</div>
+                            <p style="color: #666; font-size: 1rem;">Partner Clubs</p>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem;">
+                            <div style="font-size: 2.5rem; color: #00d4ff; margin-bottom: 0.5rem;">10+</div>
+                            <p style="color: #666; font-size: 1rem;">Countries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Negotiation Section -->
+            <div style="padding: 3rem; background: #fff; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem; color: #1a1a2e;">Negotiation</h2>
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <p style="color: #555; font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        Our expert negotiation team brings years of experience in securing optimal contracts for our players. We understand the complexities of football contracts and work diligently to ensure every clause protects our players' interests while maximizing their earning potential.
+                    </p>
+                    <p style="color: #555; font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        From salary negotiations to performance bonuses, image rights, and release clauses, we leave no stone unturned. Our approach is transparent, professional, and always focused on achieving the best possible outcome for our players.
+                    </p>
+                    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 2rem; border-radius: 10px; margin-top: 2rem;">
+                        <h3 style="color: #00d4ff; font-size: 1.5rem; margin-bottom: 1rem; text-align: center;">What We Negotiate</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; color: #fff;">
+                            <div>
+                                <p style="font-weight: bold; margin-bottom: 0.5rem;">✓ Base Salary</p>
+                                <p style="font-size: 0.95rem; color: #ccc;">Competitive wages</p>
+                            </div>
+                            <div>
+                                <p style="font-weight: bold; margin-bottom: 0.5rem;">✓ Performance Bonuses</p>
+                                <p style="font-size: 0.95rem; color: #ccc;">Goal-based incentives</p>
+                            </div>
+                            <div>
+                                <p style="font-weight: bold; margin-bottom: 0.5rem;">✓ Image Rights</p>
+                                <p style="font-size: 0.95rem; color: #ccc;">Brand protection</p>
+                            </div>
+                            <div>
+                                <p style="font-weight: bold; margin-bottom: 0.5rem;">✓ Contract Length</p>
+                                <p style="font-size: 0.95rem; color: #ccc;">Optimal duration</p>
+                            </div>
+                            <div>
+                                <p style="font-weight: bold; margin-bottom: 0.5rem;">✓ Release Clauses</p>
+                                <p style="font-size: 0.95rem; color: #ccc;">Exit strategies</p>
+                            </div>
+                            <div>
+                                <p style="font-weight: bold; margin-bottom: 0.5rem;">✓ Benefits Package</p>
+                                <p style="font-size: 0.95rem; color: #ccc;">Housing & more</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>150+</h3>
+                <p>Players Represented</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Partner Clubs</p>
+            </div>
+            <div class="stat-item">
+                <h3>€500M+</h3>
+                <p>Total Transfer Value</p>
+            </div>
+            <div class="stat-item">
+                <h3>25+</h3>
+                <p>Countries Worldwide</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FC Kallon Football Agency</h3>
+                <p>Your trusted partner in professional football career management.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#players">Players</a></li>
+                    <li><a href="#matches">Matches</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>📧 info@fckallonagency.com</li>
+                    <li>📞 +232 30 478 762</li>
+                    <li>📍 Freetown, Sierra Leone</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FC Kallon Football Agency. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

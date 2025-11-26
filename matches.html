@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Kallon - Matches</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #fff;
+            padding: 5px;
+        }
+
+        .logo span {
+            color: #00d4ff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        /* Matches Section */
+        .matches-section {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .matches-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        .match-category {
+            margin-bottom: 4rem;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            color: #1a1a2e;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #00d4ff;
+        }
+
+        .match-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .match-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .team {
+            flex: 1;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .team-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            object-fit: cover;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+
+        .match-vs {
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .vs-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .match-date {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .match-time {
+            font-size: 1rem;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        .match-venue {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-top: 0.5rem;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        .win {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: #fff;
+        }
+
+        .draw {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: #fff;
+        }
+
+        .loss {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #00d4ff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+            }
+
+            .match-content {
+                flex-direction: column;
+            }
+
+            .team-logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .team-name {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=100" alt="FC Kallon Logo" class="logo-img">
+                <span>FC KALLON</span> Agency
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="players.html">Players</a></li>
+                <li><a href="matches.html">Matches</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Matches Section -->
+    <section class="matches-section">
+        <div class="matches-container">
+            <h1 class="section-title">Matches</h1>
+
+            <!-- FC Kallon Logo -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <img src="https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=150" alt="FC Kallon" style="width: 120px; height: 120px; border-radius: 50%; box-shadow: 0 5px 20px rgba(0,0,0,0.2);">
+            </div>
+
+            <!-- Upcoming Matches -->
+            <div class="match-category">
+                <h2 class="category-title">Upcoming Matches</h2>
+
+                <div class="match-card">
+                    <div class="match-content">
+                        <div class="team">
+                            <img src="https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=100" alt="FC Kallon" class="team-logo">
+                            <div class="team-name">FC Kallon</div>
+                        </div>
+
+                        <div class="match-vs">
+                            <div class="vs-text">VS</div>
+                            <div class="match-date">December 15, 2024</div>
+                            <div class="match-time">3:00 PM</div>
+                        </div>
+
+                        <div class="team">
+                            <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=100" alt="East End Lions" class="team-logo">
+                            <div class="team-name">East End Lions</div>
+                        </div>
+                    </div>
+                    <div class="match-venue">📍 National Stadium, Freetown</div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-content">
+                        <div class="team">
+                            <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=100" alt="Mighty Blackpool" class="team-logo">
+                            <div class="team-name">Mighty Blackpool</div>
+                        </div>
+
+                        <div class="match-vs">
+                            <div class="vs-text">VS</div>
+                            <div class="match-date">December 22, 2024</div>
+                            <div class="match-time">5:00 PM</div>
+                        </div>
+
+                        <div class="team">
+                            <img src="https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=100" alt="FC Kallon" class="team-logo">
+                            <div class="team-name">FC Kallon</div>
+                        </div>
+                    </div>
+                    <div class="match-venue">📍 Bo Stadium, Bo</div>
+                </div>
+            </div>
+
+            <!-- Recent Results -->
+            <div class="match-category">
+                <h2 class="category-title">Recent Results</h2>
+
+                <div class="match-card">
+                    <div class="match-content">
+                        <div class="team">
+                            <img src="https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=100" alt="FC Kallon" class="team-logo">
+                            <div class="team-name">FC Kallon</div>
+                            <div class="score">3</div>
+                        </div>
+
+                        <div class="match-vs">
+                            <div class="vs-text">VS</div>
+                            <div class="match-date">November 28, 2024</div>
+                            <span class="result-badge win">WIN</span>
+                        </div>
+
+                        <div class="team">
+                            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=100" alt="Old Edwardians" class="team-logo">
+                            <div class="team-name">Old Edwardians</div>
+                            <div class="score" style="color: #999;">1</div>
+                        </div>
+                    </div>
+                    <div class="match-venue">📍 National Stadium, Freetown</div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-content">
+                        <div class="team">
+                            <img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=100" alt="Ports Authority" class="team-logo">
+                            <div class="team-name">Ports Authority</div>
+                            <div class="score" style="color: #999;">2</div>
+                        </div>
+
+                        <div class="match-vs">
+                            <div class="vs-text">VS</div>
+                            <div class="match-date">November 21, 2024</div>
+                            <span class="result-badge draw">DRAW</span>
+                        </div>
+
+                        <div class="team">
+                            <img src="https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=100" alt="FC Kallon" class="team-logo">
+                            <div class="team-name">FC Kallon</div>
+                            <div class="score">2</div>
+                        </div>
+                    </div>
+                    <div class="match-venue">📍 Siaka Stevens Stadium, Freetown</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FC Kallon Football Agency</h3>
+                <p>Your trusted partner in professional football career management.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="players.html">Players</a></li>
+                    <li><a href="matches.html">Matches</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>📧 info@fckallonagency.com</li>
+                    <li>📞 +232 30 478 762</li>
+                    <li>📍 Freetown, Sierra Leone</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FC Kallon Football Agency. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
